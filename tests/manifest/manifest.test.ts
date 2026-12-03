@@ -63,11 +63,30 @@ describe.each(TARGETS)('%s manifest', (browser) => {
     for (const match of matches) expect(ALLOWED_MATCHES).toContain(match);
   });
 
-  it('has no background script, externally connectable pages or custom CSP', () => {
+  it('has no externally connectable pages, web-accessible resources or custom CSP', () => {
     const manifest = getManifest(browser);
-    expect(manifest.background).toBeUndefined();
     expect(manifest.externally_connectable).toBeUndefined();
+    expect(manifest.web_accessible_resources).toBeUndefined();
     expect(manifest.content_security_policy).toBeUndefined();
+  });
+
+  it('has a popup and toolbar icons, with every icon file shipped', async () => {
+    const manifest = getManifest(browser);
+    // `action` is typed loosely in the manifest typings.
+    const { action } = manifest as {
+      action?: { default_popup?: string; default_icon?: Record<string, string> };
+    };
+    expect(action?.default_popup).toBe('popup.html');
+    const icons = Object.values(action?.default_icon ?? {});
+    expect(icons).toHaveLength(4);
+    const shipped = (await readdir(join(outDir, `${browser}-mv3`), { recursive: true })).map(
+      (f) => `/${f.split('\\').join('/')}`,
+    );
+    for (const size of [16, 32, 48, 128]) {
+      expect(shipped).toContain(`/icons/active/${size}.png`);
+      expect(shipped).toContain(`/icons/paused/${size}.png`);
+    }
+    for (const icon of icons) expect(shipped).toContain(icon);
   });
 
   it('uses localized name and description', () => {

@@ -82,5 +82,50 @@
   },
   "banner_close": {
     "message": "Close"
+  },
+  "popup_protection": {
+    "message": "Protection"
+  },
+  "popup_status_active": {
+    "message": "Prompts in supported AI chats are checked as you type."
+  },
+  "popup_status_paused": {
+    "message": "Paused: prompts are not being checked."
+  },
+  "popup_detectors_title": {
+    "message": "Data to detect"
+  },
+  "popup_group_personal": {
+    "message": "Personal data"
+  },
+  "popup_group_financial": {
+    "message": "Tax and financial data"
+  },
+  "popup_group_secrets": {
+    "message": "Credentials and keys"
+  },
+  "popup_stats_title": {
+    "message": "Statistics"
+  },
+  "popup_stats_masks": {
+    "message": "Masking actions"
+  },
+  "popup_stats_items": {
+    "message": "Items masked"
+  },
+  "popup_stats_empty": {
+    "message": "Nothing masked yet."
+  },
+  "popup_reset": {
+    "message": "Reset statistics"
+  },
+  "popup_privacy_note": {
+    "message": "Everything runs locally. Statistics are counts only: detected data is never stored."
+  },
+  "action_title_active": {
+    "message": "AI Paste Guard: on"
+  },
+  "action_title_paused": {
+    "message": "AI Paste Guard: paused"
   }
 }

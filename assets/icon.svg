@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Source of public/icons/*: run `pnpm icons` after editing. A shield over masked text
+       (•••). Green = protection on; the paused variant is rendered in grayscale. -->
+  <defs>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22c55e" />
+      <stop offset="1" stop-color="#15803d" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M64 6 116 24v36c0 32-22 56-52 64C34 116 12 92 12 60V24L64 6Z"
+    fill="url(#fill)"
+    stroke="#14532d"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+  <g fill="#ffffff">
+    <circle cx="38" cy="64" r="11" />
+    <circle cx="64" cy="64" r="11" />
+    <circle cx="90" cy="64" r="11" />
+  </g>
+</svg>

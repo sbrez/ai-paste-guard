@@ -82,5 +82,50 @@
   },
   "banner_close": {
     "message": "Chiudi"
+  },
+  "popup_protection": {
+    "message": "Protezione"
+  },
+  "popup_status_active": {
+    "message": "I prompt nelle chat AI supportate vengono controllati mentre scrivi."
+  },
+  "popup_status_paused": {
+    "message": "In pausa: i prompt non vengono controllati."
+  },
+  "popup_detectors_title": {
+    "message": "Dati da rilevare"
+  },
+  "popup_group_personal": {
+    "message": "Dati personali"
+  },
+  "popup_group_financial": {
+    "message": "Dati fiscali e finanziari"
+  },
+  "popup_group_secrets": {
+    "message": "Credenziali e chiavi"
+  },
+  "popup_stats_title": {
+    "message": "Statistiche"
+  },
+  "popup_stats_masks": {
+    "message": "Mascheramenti"
+  },
+  "popup_stats_items": {
+    "message": "Dati mascherati"
+  },
+  "popup_stats_empty": {
+    "message": "Ancora nessun dato mascherato."
+  },
+  "popup_reset": {
+    "message": "Azzera statistiche"
+  },
+  "popup_privacy_note": {
+    "message": "Tutto avviene in locale. Le statistiche sono solo conteggi: i dati rilevati non vengono mai salvati."
+  },
+  "action_title_active": {
+    "message": "AI Paste Guard: attivo"
+  },
+  "action_title_paused": {
+    "message": "AI Paste Guard: in pausa"
   }
 }

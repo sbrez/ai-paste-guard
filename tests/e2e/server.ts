@@ -48,6 +48,9 @@ export async function serveFixture(context: BrowserContext): Promise<{ unexpecte
 
   await context.route('**/*', async (route) => {
     const url = new URL(route.request().url());
+    // The extension's own packaged files (popup scripts and styles): read from disk by the
+    // browser, not network traffic.
+    if (url.protocol === 'chrome-extension:') return route.continue();
     if (url.origin !== FIXTURE_ORIGIN) {
       unexpected.push(url.href);
       await route.abort();

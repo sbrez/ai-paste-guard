@@ -1,8 +1,11 @@
 import { defineConfig } from 'wxt';
 
+const ICONS = Object.fromEntries([16, 32, 48, 128].map((s) => [s, `/icons/active/${s}.png`]));
+
 // Permissions are deliberately minimal (see CLAUDE.md, "Non-negotiable principles").
 // Site access comes only from the content script `matches`; there is no
-// `host_permissions` entry, no background script and no network access.
+// `host_permissions` entry and no network access. The background script only keeps the
+// toolbar icon in sync with the pause switch (src/entrypoints/background.ts).
 // tests/manifest/manifest.test.ts fails if this ever widens.
 export default defineConfig({
   srcDir: 'src',
@@ -11,11 +14,17 @@ export default defineConfig({
   imports: false,
   // WXT defaults Firefox to MV2; we target MV3 everywhere.
   manifestVersion: 3,
+  // Vite's modulepreload polyfill adds a `fetch()` to HTML pages (the popup). Our targets
+  // support modulepreload natively, and the bundle test bans network APIs outright.
+  vite: () => ({ build: { modulePreload: { polyfill: false } } }),
   manifest: ({ browser }) => ({
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',
     default_locale: 'en',
     permissions: ['storage'],
+    // Explicit because the paused variants also live in public/icons/.
+    icons: ICONS,
+    action: { default_icon: ICONS },
     ...(browser === 'firefox' && {
       browser_specific_settings: {
         gecko: {

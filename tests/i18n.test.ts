@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DETECTORS } from '../src/detectors';
+import { DETECTOR_GROUPS } from '../src/ui/popup';
 
 type Messages = Record<string, { message: string }>;
 
@@ -24,11 +25,19 @@ describe('i18n', () => {
 
   it('defines every key used with t() in the UI', () => {
     const uiDir = new URL('../src/ui/', import.meta.url);
+    // Literal keys in `t('key')` and in `t(cond ? 'a' : 'b')`.
     const used = readdirSync(uiDir)
       .filter((f) => f.endsWith('.ts'))
-      .flatMap((f) => [...readFileSync(new URL(f, uiDir), 'utf8').matchAll(/\bt\('([a-z_A-Z]+)'/g)])
-      .map((m) => m[1] ?? '');
-    expect(used.length).toBeGreaterThan(0);
+      .flatMap((f) => [
+        ...readFileSync(new URL(f, uiDir), 'utf8').matchAll(
+          /\bt\((?:[^()'?]*\?\s*)?'([a-z_A-Z]+)'(?:\s*:\s*'([a-z_A-Z]+)')?/g,
+        ),
+      ])
+      .flatMap((m) => [m[1], m[2]])
+      .filter((k): k is string => k !== undefined)
+      .concat(DETECTOR_GROUPS.map((g) => g.title));
+    expect(used).toContain('action_title_paused');
+    expect(used).toContain('popup_group_secrets');
     for (const locale of LOCALES) {
       for (const key of used)
         expect(messages[locale]?.[key]?.message, `${locale}: ${key}`).toBeTruthy();
