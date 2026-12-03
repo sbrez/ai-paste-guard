@@ -83,3 +83,8 @@ export function filler(length: number, alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ012345
   for (let i = 0; i < length; i++) out += alphabet.charAt((i * 7 + 3) % alphabet.length);
   return out;
 }
+
+/** Base64url-encodes a JSON value (for building synthetic JWTs). */
+export function base64UrlJson(value: unknown): string {
+  return Buffer.from(JSON.stringify(value)).toString('base64url');
+}
