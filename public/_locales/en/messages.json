@@ -40,5 +40,47 @@
   },
   "detector_privateKey": {
     "message": "Private key"
+  },
+  "banner_found_title": {
+    "message": "Sensitive data in your prompt"
+  },
+  "banner_local_note": {
+    "message": "Checked locally: nothing leaves your browser."
+  },
+  "banner_mask": {
+    "message": "Mask"
+  },
+  "banner_dismiss": {
+    "message": "Ignore"
+  },
+  "banner_masked_title": {
+    "message": "Masked $COUNT$ item(s)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "banner_masked_text": {
+    "message": "They were replaced with placeholders such as [IBAN_1]. Undo with Ctrl+Z (⌘Z on Mac)."
+  },
+  "banner_failed_title": {
+    "message": "Could not mask automatically"
+  },
+  "banner_failed_text": {
+    "message": "Your prompt was not changed. Copy the masked text below and paste it in place of your prompt before sending."
+  },
+  "banner_failed_field": {
+    "message": "Masked text"
+  },
+  "banner_copy": {
+    "message": "Copy masked text"
+  },
+  "banner_copied": {
+    "message": "Copied"
+  },
+  "banner_close": {
+    "message": "Close"
   }
 }

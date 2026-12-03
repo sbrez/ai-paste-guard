@@ -40,5 +40,47 @@
   },
   "detector_privateKey": {
     "message": "Chiave privata"
+  },
+  "banner_found_title": {
+    "message": "Dati sensibili nel prompt"
+  },
+  "banner_local_note": {
+    "message": "Controllo eseguito in locale: nessun dato lascia il browser."
+  },
+  "banner_mask": {
+    "message": "Maschera"
+  },
+  "banner_dismiss": {
+    "message": "Ignora"
+  },
+  "banner_masked_title": {
+    "message": "Dati mascherati: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "banner_masked_text": {
+    "message": "Sono stati sostituiti con segnaposto come [IBAN_1]. Per annullare usa Ctrl+Z (⌘Z su Mac)."
+  },
+  "banner_failed_title": {
+    "message": "Mascheramento automatico non riuscito"
+  },
+  "banner_failed_text": {
+    "message": "Il prompt non è stato modificato. Copia il testo mascherato qui sotto e incollalo al posto del prompt prima di inviarlo."
+  },
+  "banner_failed_field": {
+    "message": "Testo mascherato"
+  },
+  "banner_copy": {
+    "message": "Copia testo mascherato"
+  },
+  "banner_copied": {
+    "message": "Copiato"
+  },
+  "banner_close": {
+    "message": "Chiudi"
   }
 }

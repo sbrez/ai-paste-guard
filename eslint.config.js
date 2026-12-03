@@ -17,7 +17,7 @@ export default defineConfig(
   {
     languageOptions: {
       parserOptions: {
-        projectService: { allowDefaultProject: ['eslint.config.js'] },
+        projectService: { allowDefaultProject: ['eslint.config.js', 'tests/e2e/fixture/*.js'] },
         tsconfigRootDir: import.meta.dirname,
       },
       globals: { ...globals.browser },

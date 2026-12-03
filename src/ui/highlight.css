@@ -1,0 +1,7 @@
+/* Injected through the manifest (not a <style> element), so the page's CSP cannot block it.
+   ::highlight() paints ranges without touching the editor's DOM. */
+::highlight(ai-paste-guard) {
+  background-color: rgb(250 204 21 / 0.45);
+  text-decoration: underline wavy rgb(217 119 6);
+  text-decoration-thickness: 1px;
+}

@@ -1,11 +1,23 @@
 import { defineContentScript } from 'wxt/utils/define-content-script';
+import { adapterForHost } from '../adapters';
+import { mountGuard } from '../guard/mount';
+import '../ui/highlight.css';
+import { warnOnce } from '../utils/log';
 
-// Phase 1 placeholder: proves the content script is injected on claude.ai.
-// Replaced by the real observer/scan pipeline in Phase 3.
 export default defineContentScript({
   matches: ['https://claude.ai/*'],
   runAt: 'document_idle',
-  main() {
-    console.info('[AI Paste Guard] content script loaded');
+  // highlight.css goes in the manifest: it must apply to the page itself, and manifest
+  // CSS is not subject to the page's Content Security Policy.
+  cssInjectionMode: 'manifest',
+  main(ctx) {
+    const adapter = adapterForHost(location.hostname);
+    if (!adapter) return;
+    try {
+      mountGuard(ctx, adapter);
+    } catch (error) {
+      // Never break the page: one warning, then stay out of the way.
+      warnOnce('mount', `Disabled on this page: ${String(error)}`);
+    }
   },
 });

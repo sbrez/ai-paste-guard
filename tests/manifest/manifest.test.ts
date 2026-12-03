@@ -1,4 +1,4 @@
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -19,12 +19,14 @@ const TARGETS = ['chrome', 'firefox'] as const;
 
 let outDir: string;
 const manifests = new Map<(typeof TARGETS)[number], Manifest>();
+const bundles = new Map<(typeof TARGETS)[number], string>();
 
 beforeAll(async () => {
   outDir = await mkdtemp(join(tmpdir(), 'ai-paste-guard-manifest-'));
   for (const browser of TARGETS) {
     const output = await build({ browser, outDir, logger: silentLogger() });
     manifests.set(browser, output.manifest);
+    bundles.set(browser, await readJavaScript(join(outDir, `${browser}-mv3`)));
   }
 }, 120_000);
 
@@ -95,6 +97,26 @@ describe('firefox-specific settings', () => {
   it('does not leak gecko settings into the chrome build', () => {
     expect(browserSpecificSettings(getManifest('chrome'))).toBeUndefined();
   });
+});
+
+async function readJavaScript(dir: string): Promise<string> {
+  const entries = await readdir(dir, { recursive: true });
+  const files = entries.filter((f) => f.endsWith('.js'));
+  const sources = await Promise.all(files.map((f) => readFile(join(dir, f), 'utf8')));
+  return sources.join('\n');
+}
+
+// Principle 1 (everything runs locally), checked on what actually ships rather than on
+// our sources only: this also catches network code pulled in by dependencies.
+describe.each(TARGETS)('%s bundle', (browser) => {
+  it.each(['fetch(', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'sendBeacon', 'importScripts'])(
+    'contains no "%s"',
+    (api) => {
+      const bundle = bundles.get(browser) ?? '';
+      expect(bundle.length).toBeGreaterThan(0);
+      expect(bundle).not.toContain(api);
+    },
+  );
 });
 
 function silentLogger() {
