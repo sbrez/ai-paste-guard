@@ -4,5 +4,41 @@
   },
   "extDescription": {
     "message": "Detects sensitive data in prompts for AI chats and lets you mask it before sending. Everything runs locally."
+  },
+  "detector_codiceFiscale": {
+    "message": "Codice fiscale (Italian tax code)"
+  },
+  "detector_iban": {
+    "message": "IBAN"
+  },
+  "detector_partitaIva": {
+    "message": "Partita IVA (Italian VAT number)"
+  },
+  "detector_creditCard": {
+    "message": "Credit card number"
+  },
+  "detector_email": {
+    "message": "Email address"
+  },
+  "detector_phone": {
+    "message": "Phone number"
+  },
+  "detector_awsAccessKey": {
+    "message": "AWS access key"
+  },
+  "detector_githubToken": {
+    "message": "GitHub token"
+  },
+  "detector_openaiApiKey": {
+    "message": "OpenAI API key"
+  },
+  "detector_anthropicApiKey": {
+    "message": "Anthropic API key"
+  },
+  "detector_jwt": {
+    "message": "JSON Web Token (JWT)"
+  },
+  "detector_privateKey": {
+    "message": "Private key"
   }
 }

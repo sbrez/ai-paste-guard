@@ -4,5 +4,41 @@
   },
   "extDescription": {
     "message": "Rileva i dati sensibili nei prompt delle chat AI e ti permette di mascherarli prima dell'invio. Tutto avviene in locale."
+  },
+  "detector_codiceFiscale": {
+    "message": "Codice fiscale"
+  },
+  "detector_iban": {
+    "message": "IBAN"
+  },
+  "detector_partitaIva": {
+    "message": "Partita IVA"
+  },
+  "detector_creditCard": {
+    "message": "Numero di carta di credito"
+  },
+  "detector_email": {
+    "message": "Indirizzo email"
+  },
+  "detector_phone": {
+    "message": "Numero di telefono"
+  },
+  "detector_awsAccessKey": {
+    "message": "Chiave di accesso AWS"
+  },
+  "detector_githubToken": {
+    "message": "Token GitHub"
+  },
+  "detector_openaiApiKey": {
+    "message": "Chiave API OpenAI"
+  },
+  "detector_anthropicApiKey": {
+    "message": "Chiave API Anthropic"
+  },
+  "detector_jwt": {
+    "message": "JSON Web Token (JWT)"
+  },
+  "detector_privateKey": {
+    "message": "Chiave privata"
   }
 }
