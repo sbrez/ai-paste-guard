@@ -66,12 +66,14 @@ export class PromptGuard {
   private noticeTimer: ReturnType<typeof setTimeout> | undefined;
   private busy = false;
   private running = false;
+  private enabled: ReadonlySet<DetectorId> | undefined;
 
   constructor(
     private readonly input: PromptInput,
     private readonly deps: GuardDependencies,
     private readonly options: GuardOptions = {},
   ) {
+    this.enabled = options.enabled;
     this.scanSoon = debounce(() => {
       this.scanNow();
     }, options.debounceMs ?? DEFAULT_DEBOUNCE_MS);
@@ -101,8 +103,9 @@ export class PromptGuard {
     this.setState({ kind: 'hidden' });
   }
 
-  /** Re-scans and re-renders, e.g. after settings changed. */
-  refresh(): void {
+  /** Applies new detector settings (from the popup) to the prompt already on screen. */
+  setEnabled(enabled: ReadonlySet<DetectorId>): void {
+    this.enabled = enabled;
     if (this.running) this.scanNow();
   }
 
@@ -176,7 +179,7 @@ export class PromptGuard {
   };
 
   private visibleMatches(text = readEditor(this.input).text): Match[] {
-    const enabled = this.options.enabled;
+    const enabled = this.enabled;
     return scan(text, enabled ? { enabled } : {}).filter((m) => !this.dismissed.has(m.value));
   }
 

@@ -137,6 +137,24 @@ describe('PromptGuard', () => {
     expect(banner.states.every((s) => s.kind === 'hidden')).toBe(true);
   });
 
+  it('applies changed detector settings right away', () => {
+    const el = textarea(`IBAN ${IBAN}, mail ${EMAIL}`);
+    const g = setup(el);
+    expect(banner.last).toEqual({
+      kind: 'found',
+      counts: [
+        { detectorId: 'iban', count: 1 },
+        { detectorId: 'email', count: 1 },
+      ],
+    });
+
+    g.setEnabled(new Set<DetectorId>(['iban']));
+    expect(banner.last).toEqual({ kind: 'found', counts: [{ detectorId: 'iban', count: 1 }] });
+
+    g.setEnabled(new Set<DetectorId>());
+    expect(banner.last).toEqual({ kind: 'hidden' });
+  });
+
   it('masks the prompt, confirms it, then hides the notice', async () => {
     const el = textarea();
     const onMasked = vi.fn();
