@@ -38,7 +38,7 @@ Pasted a document into an AI chat and forgot it contained an IBAN, a customer's 
 HOW IT WORKS
 • As you type or paste, sensitive values are highlighted and a small banner lists what was found.
 • One click on "Mask" replaces them with placeholders such as [IBAN_1] or [EMAIL_1]: the AI can still help you, without seeing the real values.
-• Click "Ignore" if a value is meant to be there.
+• Undo with Ctrl+Z (⌘Z on Mac), or click "Ignore" if a value is meant to be there.
 
 WHAT IT DETECTS
 • Italian codice fiscale and partita IVA
@@ -69,7 +69,7 @@ Hai incollato un documento in una chat AI dimenticando che conteneva un IBAN, l'
 COME FUNZIONA
 • Mentre scrivi o incolli, i dati sensibili vengono evidenziati e un piccolo banner elenca cosa è stato trovato.
 • Con un clic su "Maschera" vengono sostituiti da segnaposto come [IBAN_1] o [EMAIL_1]: l'AI può aiutarti lo stesso, senza vedere i valori reali.
-• Clicca "Ignora" se un dato deve restare.
+• Annulla con Ctrl+Z (⌘Z su Mac), oppure clicca "Ignora" se un dato deve restare.
 
 COSA RILEVA
 • Codice fiscale e partita IVA

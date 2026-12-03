@@ -22,7 +22,7 @@ requests, no analytics, nothing detected is ever stored.
   modified just to show a warning.
 - **Masks in one click** with numbered placeholders (`[EMAIL_1]`, `[EMAIL_2]`, …); the same
   value always gets the same placeholder. The change goes through the editor's normal input
-  path, so the site's undo (Ctrl+Z) can normally revert it.
+  path, so the site's own undo (Ctrl+Z / ⌘Z) reverts it.
 - **Verifies the result.** After masking, it reads the editor back. If the site's editor did
   not take the change, it says so and offers the masked text to copy, instead of reporting
   a success that did not happen.
