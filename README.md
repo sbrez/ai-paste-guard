@@ -91,6 +91,8 @@ toolbar icon; detection and masking happen entirely in the content script.
 
 ## Privacy model
 
+See also the [privacy policy](PRIVACY.md).
+
 **Nothing leaves the browser.** The extension makes no network requests at all, and this is
 enforced, not just promised:
 

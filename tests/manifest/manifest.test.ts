@@ -98,7 +98,7 @@ describe.each(TARGETS)('%s manifest', (browser) => {
 
 // `browser_specific_settings` is untyped in the manifest typings.
 interface BrowserSpecificSettings {
-  gecko?: { data_collection_permissions?: unknown };
+  gecko?: { id?: string; data_collection_permissions?: unknown };
 }
 
 function browserSpecificSettings(manifest: Manifest): BrowserSpecificSettings | undefined {
@@ -110,6 +110,12 @@ describe('firefox-specific settings', () => {
   it('declares that no user data is collected', () => {
     const gecko = browserSpecificSettings(getManifest('firefox'))?.gecko;
     expect(gecko?.data_collection_permissions).toEqual({ required: ['none'] });
+  });
+
+  it('keeps the add-on ID it was published with on addons.mozilla.org', () => {
+    expect(browserSpecificSettings(getManifest('firefox'))?.gecko?.id).toBe(
+      'ai-paste-guard@sbrez.github.io',
+    );
   });
 
   it('does not leak gecko settings into the chrome build', () => {

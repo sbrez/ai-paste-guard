@@ -21,6 +21,7 @@ export default defineConfig({
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',
     default_locale: 'en',
+    homepage_url: 'https://github.com/sbrez/ai-paste-guard',
     permissions: ['storage'],
     // Explicit because the paused variants also live in public/icons/.
     icons: ICONS,
@@ -28,7 +29,8 @@ export default defineConfig({
     ...(browser === 'firefox' && {
       browser_specific_settings: {
         gecko: {
-          id: 'ai-paste-guard@example.org',
+          // Permanent once published on addons.mozilla.org: never change it.
+          id: 'ai-paste-guard@sbrez.github.io',
           // 140 = current ESR: CSS Custom Highlight API and built-in
           // data-consent (`data_collection_permissions`) are both available.
           strict_min_version: '140.0',
