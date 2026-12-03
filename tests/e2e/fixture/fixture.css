@@ -1,0 +1,18 @@
+body {
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  max-width: 720px;
+  margin: 40vh auto 0;
+}
+
+[role='textbox'] {
+  min-height: 80px;
+  padding: 8px;
+  border: 1px solid #999;
+  white-space: pre-wrap;
+}
+
+rich-textarea {
+  display: block;
+}

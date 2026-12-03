@@ -7,9 +7,15 @@ import {
   type Page,
   type Worker,
 } from '@playwright/test';
-import { FIXTURE_URL, serveFixture } from './server';
+import { serveFixture } from './server';
+import { SITES, siteUrl, type SiteName } from './sites';
 
 const EXTENSION_PATH = join(import.meta.dirname, '..', '..', '.output', 'chrome-mv3');
+
+interface Options {
+  /** Which fixture page `page` opens (default: claude.ai). Set with `test.use({ site })`. */
+  site: SiteName;
+}
 
 interface Fixtures {
   context: BrowserContext;
@@ -21,8 +27,9 @@ interface Fixtures {
   openPopup: () => Promise<Page>;
 }
 
-/** Chromium with the built extension loaded, on the fixture page served as claude.ai. */
-export const test = base.extend<Fixtures>({
+/** Chromium with the built extension loaded, on a fixture page served as a supported site. */
+export const test = base.extend<Fixtures & Options>({
+  site: ['claude', { option: true }],
   // eslint-disable-next-line no-empty-pattern
   context: async ({}, use) => {
     const context = await chromium.launchPersistentContext('', {
@@ -30,9 +37,9 @@ export const test = base.extend<Fixtures>({
       locale: 'en-US',
       args: [`--disable-extensions-except=${EXTENSION_PATH}`, `--load-extension=${EXTENSION_PATH}`],
     });
-    await context.grantPermissions(['clipboard-read', 'clipboard-write'], {
-      origin: 'https://claude.ai',
-    });
+    for (const { origin } of Object.values(SITES)) {
+      await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+    }
     await use(context);
     await context.close();
   },
@@ -42,9 +49,9 @@ export const test = base.extend<Fixtures>({
   },
   // Depends on `unexpectedRequests` so routes are installed before navigating, and checks
   // after every test that neither the page nor the extension tried to reach the network.
-  page: async ({ context, unexpectedRequests }, use) => {
+  page: async ({ context, unexpectedRequests, site }, use) => {
     const page = await context.newPage();
-    await page.goto(FIXTURE_URL);
+    await page.goto(siteUrl(site));
     await use(page);
     expect(unexpectedRequests, 'unexpected network requests').toEqual([]);
   },
