@@ -27,6 +27,8 @@ export default defineConfig(
       'no-implied-eval': 'off',
       '@typescript-eslint/no-implied-eval': 'error',
       'no-new-func': 'error',
+      // Numbers in messages and placeholders (`[IBAN_${n}]`) are safe and clearer unwrapped.
+      '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
     },
   },
   {
