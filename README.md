@@ -10,8 +10,7 @@ requests, no analytics, nothing detected is ever stored.
 > common data types; it does not guarantee that no sensitive data reaches an AI service.
 > See [Known limitations](#known-limitations).
 
-<!-- DEMO GIF: record it, save it as docs/demo.gif, then replace this comment with:
-     ![AI Paste Guard: paste a prompt, see the warning, mask, send](docs/demo.gif) -->
+![AI Paste Guard on claude.ai: a pasted prompt is highlighted, masked with one click and sent with placeholders only](docs/demo.gif)
 
 ## Features
 
