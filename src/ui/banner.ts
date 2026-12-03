@@ -1,5 +1,6 @@
 import type { BannerState, BannerView, DetectorCount } from '../guard/promptGuard';
 import bannerCss from './banner.css?inline';
+import { el } from './dom';
 import { t } from './i18n';
 
 export interface BannerHandlers {
@@ -11,18 +12,6 @@ export interface BannerHandlers {
 const GAP_PX = 8;
 const MAX_WIDTH_PX = 720;
 const SVG_NS = 'http://www.w3.org/2000/svg';
-
-function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  props: { className?: string; text?: string } = {},
-  ...children: Node[]
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (props.className) node.className = props.className;
-  if (props.text !== undefined) node.textContent = props.text;
-  node.append(...children);
-  return node;
-}
 
 function button(label: string, onClick: () => void, primary = false): HTMLButtonElement {
   const b = el('button', { className: primary ? 'primary' : '', text: label });
