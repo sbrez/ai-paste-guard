@@ -59,8 +59,7 @@ describe.each(TARGETS)('%s manifest', (browser) => {
 
   it('injects content scripts only on supported AI sites', () => {
     const matches = (getManifest(browser).content_scripts ?? []).flatMap((cs) => cs.matches ?? []);
-    expect(matches.length).toBeGreaterThan(0);
-    for (const match of matches) expect(ALLOWED_MATCHES).toContain(match);
+    expect(new Set(matches)).toEqual(ALLOWED_MATCHES);
   });
 
   it('has no externally connectable pages, web-accessible resources or custom CSP', () => {

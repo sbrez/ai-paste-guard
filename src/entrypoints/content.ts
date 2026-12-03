@@ -1,12 +1,12 @@
 import { defineContentScript } from 'wxt/utils/define-content-script';
-import { adapterForHost } from '../adapters';
+import { adapterForHost, CONTENT_SCRIPT_MATCHES } from '../adapters';
 import { mountGuard } from '../guard/mount';
 import { getSettings, recordMasked, watchSettings } from '../settings';
 import '../ui/highlight.css';
 import { warnOnce } from '../utils/log';
 
 export default defineContentScript({
-  matches: ['https://claude.ai/*'],
+  matches: CONTENT_SCRIPT_MATCHES,
   runAt: 'document_idle',
   // highlight.css goes in the manifest: it must apply to the page itself, and manifest
   // CSS is not subject to the page's Content Security Policy.
