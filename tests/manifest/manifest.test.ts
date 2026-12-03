@@ -1,0 +1,112 @@
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { build } from 'wxt';
+import type { Browser } from 'wxt/browser';
+
+type Manifest = Browser.runtime.Manifest;
+
+// Guards CLAUDE.md principle 2 (minimal permissions): any change to what the extension
+// can access must be a deliberate edit to this list, reviewed in the same commit.
+const ALLOWED_MATCHES = new Set([
+  'https://claude.ai/*',
+  'https://chatgpt.com/*',
+  'https://gemini.google.com/*',
+]);
+
+const TARGETS = ['chrome', 'firefox'] as const;
+
+let outDir: string;
+const manifests = new Map<(typeof TARGETS)[number], Manifest>();
+
+beforeAll(async () => {
+  outDir = await mkdtemp(join(tmpdir(), 'ai-paste-guard-manifest-'));
+  for (const browser of TARGETS) {
+    const output = await build({ browser, outDir, logger: silentLogger() });
+    manifests.set(browser, output.manifest);
+  }
+}, 120_000);
+
+afterAll(async () => {
+  await rm(outDir, { recursive: true, force: true });
+});
+
+function getManifest(browser: (typeof TARGETS)[number]): Manifest {
+  const manifest = manifests.get(browser);
+  if (!manifest) throw new Error(`No manifest built for ${browser}`);
+  return manifest;
+}
+
+describe.each(TARGETS)('%s manifest', (browser) => {
+  it('is Manifest V3', () => {
+    expect(getManifest(browser).manifest_version).toBe(3);
+  });
+
+  it('requests only the storage permission', () => {
+    const manifest = getManifest(browser);
+    expect(manifest.permissions).toEqual(['storage']);
+    expect(manifest.optional_permissions).toBeUndefined();
+  });
+
+  it('declares no host permissions beyond content script matches', () => {
+    const manifest = getManifest(browser);
+    expect(manifest.host_permissions).toBeUndefined();
+    expect(manifest.optional_host_permissions).toBeUndefined();
+  });
+
+  it('injects content scripts only on supported AI sites', () => {
+    const matches = (getManifest(browser).content_scripts ?? []).flatMap((cs) => cs.matches ?? []);
+    expect(matches.length).toBeGreaterThan(0);
+    for (const match of matches) expect(ALLOWED_MATCHES).toContain(match);
+  });
+
+  it('has no background script, externally connectable pages or custom CSP', () => {
+    const manifest = getManifest(browser);
+    expect(manifest.background).toBeUndefined();
+    expect(manifest.externally_connectable).toBeUndefined();
+    expect(manifest.content_security_policy).toBeUndefined();
+  });
+
+  it('uses localized name and description', () => {
+    const manifest = getManifest(browser);
+    expect(manifest.name).toBe('__MSG_extName__');
+    expect(manifest.description).toBe('__MSG_extDescription__');
+    expect(manifest.default_locale).toBe('en');
+  });
+});
+
+// `browser_specific_settings` is untyped in the manifest typings.
+interface BrowserSpecificSettings {
+  gecko?: { data_collection_permissions?: unknown };
+}
+
+function browserSpecificSettings(manifest: Manifest): BrowserSpecificSettings | undefined {
+  return (manifest as { browser_specific_settings?: BrowserSpecificSettings })
+    .browser_specific_settings;
+}
+
+describe('firefox-specific settings', () => {
+  it('declares that no user data is collected', () => {
+    const gecko = browserSpecificSettings(getManifest('firefox'))?.gecko;
+    expect(gecko?.data_collection_permissions).toEqual({ required: ['none'] });
+  });
+
+  it('does not leak gecko settings into the chrome build', () => {
+    expect(browserSpecificSettings(getManifest('chrome'))).toBeUndefined();
+  });
+});
+
+function silentLogger() {
+  const noop = (): void => undefined;
+  return {
+    debug: noop,
+    log: noop,
+    info: noop,
+    warn: noop,
+    error: noop,
+    fatal: noop,
+    success: noop,
+    level: 0,
+  };
+}

@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "AI Paste Guard"
+  },
+  "extDescription": {
+    "message": "Detects sensitive data in prompts for AI chats and lets you mask it before sending. Everything runs locally."
+  }
+}

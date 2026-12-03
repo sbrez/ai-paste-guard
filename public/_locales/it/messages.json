@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "AI Paste Guard"
+  },
+  "extDescription": {
+    "message": "Rileva i dati sensibili nei prompt delle chat AI e ti permette di mascherarli prima dell'invio. Tutto avviene in locale."
+  }
+}

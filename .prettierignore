@@ -1,0 +1,8 @@
+.output/
+.wxt/
+coverage/
+test-results/
+playwright-report/
+pnpm-lock.yaml
+# Hand-written project instructions: keep the author's formatting.
+CLAUDE.md
