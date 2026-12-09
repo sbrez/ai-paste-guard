@@ -12,6 +12,9 @@ requests, no analytics, nothing detected is ever stored.
 
 ![AI Paste Guard on claude.ai: a pasted prompt is highlighted, masked with one click and sent with placeholders only](docs/demo.gif)
 
+**Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/ai-paste-guard/omkepajpgjmadgenceaihnbobfjemeje) ·
+[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/ai-pasteguard/)
+
 ## Features
 
 - **Detects 12 data types** as you type or paste: Italian personal and tax data, bank and
